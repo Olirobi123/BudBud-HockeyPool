@@ -13,7 +13,7 @@
     "import:liste": "tsx scripts/importListe.ts"
   },
   "dependencies": {
-    "@olirobi/nhl_api_client": "^1.1.0",
+    "@olirobi/nhl_api_client": "^1.1.1",
     "cors": "^2.8.5",
     "dotenv": "^16.5.0",
     "esbuild": "^0.25.0",

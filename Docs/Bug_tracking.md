@@ -4,6 +4,22 @@
 
 ## Résolus
 
+### Mise à jour des points : HTTP 400 sur `/goalie/summary` (2026-12-21)
+
+**Fichiers:** `server/package.json` (`@olirobi/nhl_api_client`), `server/services/pointsService.ts`
+
+La mise à jour nocturne des points (`PointsService.buildStatMaps`) échouait avec
+`NHLClientError: HTTP error 400`. L'API stats de la LNH valide maintenant ses
+paramètres : `cayenneExp=seasonId=X` seul est rejeté (`Unsupported request (SEASON)`),
+peu importe la saison. Elle exige `isAggregate`, `isGame`, `factCayenneExp` et la
+forme `gameTypeId=2 and seasonId<=X and seasonId>=X`. Le tri par `points` est aussi
+rejeté (`SORT`) ; le tri par `playerId` passe.
+
+**Correctif:** `@olirobi/nhl_api_client` 1.1.1 construit la nouvelle requête.
+Aucun changement de code dans l'app.
+
+---
+
 ### Blanchissage live accordé à un gardien relevé (2026-10-06, #155)
 
 **Fichiers:** `server/services/livePointsService.ts`, `server/utils/goalieDecisions.ts`
